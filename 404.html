@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Mengalihkan tautan…</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+      text-align:center;background:#0b1220;color:#edf3fb;font:16px system-ui,sans-serif}
+    main{max-width:460px;padding:32px;border:1px solid #26364d;border-radius:18px;background:#111c2e}
+    p{color:#9aabc1}
+  </style>
+</head>
+<body>
+<main>
+  <h2 id="heading">Memeriksa tautan…</h2>
+  <p id="message">Mohon tunggu, Anda akan diarahkan ke halaman tujuan.</p>
+</main>
+<script>
+  // KONFIGURASI REDIRECT
+  // Tambahkan slug dan URL tujuan di sini.
+  // Contoh alamat: https://USERNAME.github.io/NAMA-REPO/formulir
+  const redirects = {
+    "public": "https://script.google.com/a/macros/admin.sd.belajar.id/s/AKfycbzPTYHKTCckIWgWJ97FuvM259dCtq_lyKJ3Fy8hVJE5x426hAhUV-5tYJqFUFXxX0ZD/exec?page=public"
+  };
+
+  const parts = window.location.pathname.split("/").filter(Boolean);
+  const slug = (parts[parts.length - 1] || "").toLowerCase();
+  const destination = redirects[slug];
+
+  if (destination && /^https?:\/\//i.test(destination)) {
+    document.getElementById("heading").textContent = "Tautan ditemukan";
+    window.location.replace(destination);
+  } else {
+    document.getElementById("heading").textContent = "Tautan tidak ditemukan";
+    document.getElementById("message").textContent =
+      "Alamat custom ini belum terdaftar atau tidak tersedia.";
+  }
+</script>
+</body>
+</html>
